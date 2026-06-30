@@ -1,0 +1,22 @@
+{
+  "name": "noc-unified-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "একটি ড্যাশবোর্ড — MikroTik (RouterOS) ও Junos (Juniper) দুই ধরনের রাউটারই একসাথে যুক্ত করা ও মনিটর করার জন্য। একটাই Next.js ব্যাকএন্ড।",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ssh2": "^1.15.0",
+    "telnet-client": "^2.2.5",
+    "net-snmp": "^3.11.2",
+    "node-fetch": "^2.7.0",
+    "node-routeros": "^1.6.7"
+  }
+}

@@ -1,0 +1,97 @@
+/* ============================================================
+   ডিজাইন টোকেন
+   subject: Junos NOC dashboard — operator কন্ট্রোল-রুম, মার্কেটিং পেজ নয়
+   ============================================================ */
+:root {
+  /* পৃষ্ঠতল */
+  --bg: #0e1116;
+  --panel: #161b22;
+  --panel-raised: #1c222b;
+  --hairline: #2a313c;
+  --hairline-soft: #1f2630;
+
+  /* টেক্সট */
+  --text-primary: #e6e9ef;
+  --text-muted: #8b95a5;
+  --text-faint: #5c6573;
+
+  /* সিগন্যাল রঙ — নেটওয়ার্ক স্ট্যাটাসের সাথে সরাসরি যুক্ত, ডেকোরেশন নয় */
+  --signal-up: #5fd08a;
+  --signal-up-dim: #2c4536;
+  --signal-warn: #e8a33d;
+  --signal-warn-dim: #4a3a22;
+  --signal-down: #e5534b;
+  --signal-down-dim: #4a2826;
+
+  /* অ্যাকসেন্ট */
+  --accent: #5b9dd9;
+  --accent-dim: #1f3447;
+
+  /* MikroTik রাউটারের জন্য আলাদা অ্যাকসেন্ট (abnet ড্যাশবোর্ডের সবুজের সাথে সামঞ্জস্যপূর্ণ) */
+  --mt-accent: #19c37d;
+  --mt-accent-dim: rgba(25, 195, 125, 0.12);
+
+  /* টাইপোগ্রাফি */
+  --font-ui: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Hind Siliguri", ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent-dim);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 6px;
+}

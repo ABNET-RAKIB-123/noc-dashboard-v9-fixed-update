@@ -1,0 +1,41 @@
+# /etc/nginx/sites-available/noc
+#
+# NOC Dashboard এর জন্য Nginx reverse proxy কনফিগ।
+# port 3000 (Next.js app) কে port 80 (HTTP) এর মাধ্যমে এক্সপোজ করে।
+#
+# ব্যবহার:
+#   1. এই ফাইলটা সার্ভারে কপি করুন: /etc/nginx/sites-available/noc
+#   2. নিচে server_name এর জায়গায় আপনার ডোমেইন/সাবডোমেইন বা সার্ভার IP দিন
+#   3. enable করুন এবং reload করুন (নিচে কমান্ড দেখুন)
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    # আপনার ডোমেইন থাকলে এখানে দিন, যেমন: noc.example.com
+    # ডোমেইন না থাকলে সার্ভারের পাবলিক IP দিতে পারেন, বা _ রেখে দিতে পারেন
+    # (_ মানে: যেকোনো hostname এ এই কনফিগ ম্যাচ করবে)
+    server_name your-domain.com;
+
+    # বড় request body (router config form ইত্যাদির জন্য) যথেষ্ট রাখা
+    client_max_body_size 10M;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+
+        # WebSocket/HMR ও keep-alive ঠিকমতো কাজ করার জন্য
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        # ব্যাকএন্ড অ্যাপ যাতে আসল client IP, host, protocol পায়
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # লম্বা সময় ধরে চলা continuous-check রিকোয়েস্টের জন্য টাইমআউট বাড়ানো
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}
